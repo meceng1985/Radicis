@@ -1,2 +1,14 @@
 /target
 /coverage
+
+# Secrets
+*.key
+*.pem
+.env
+
+# IDE files
+.vscode/
+*.swp
+
+# Backup files
+*.rs.backup*
