@@ -1,0 +1,29 @@
+﻿use scrypto::prelude::*;
+
+#[blueprint]
+mod validator_registry {
+    struct ValidatorRegistry;
+
+    impl ValidatorRegistry {
+        pub fn new() -> ComponentAddress {
+            let badge_bucket = ResourceBuilder::new_fungible(OwnerRole::None)
+                .metadata(metadata_init! {
+                    "name" => "fxtryant Owner Badge", locked;
+                })
+                .mint_initial_supply(1);
+
+            let fxtryant_owner_badge = badge_bucket.resource_address();
+
+            let component = Self {}
+                .instantiate()
+                .prepare_to_globalize(OwnerRole::Updatable(rule!(require(fxtryant_owner_badge))))
+                .globalize();
+
+            component.address()
+        }
+
+        pub fn hello(&self) -> String {
+            "Hello from fxtryant".to_string()
+        }
+    }
+}
