@@ -1,7 +1,6 @@
 # RADICIS
 
 > "From radicis we draw our origin, yet upon Radix we build, for perhaps we did not choose the pain of being born, yet here we stand, daring to carve purpose from chaos and turn that birthright into freedom for all who made our lives possible."  
-> — G.U.
 
 ---
 
